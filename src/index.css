@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-cyber-border-default;
+  }
+
+  html {
+    @apply scroll-smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button {
+    cursor: pointer !important;
+  }
+  
+  button:disabled {
+    cursor: not-allowed !important;
+  }
+
+  body {
+    @apply bg-cyber-bg-primary text-cyber-text-primary antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+  }
+
+  /* Custom Scrollbar - Cyber Theme */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-bg-primary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-primary-500 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyber-primary-400;
+  }
+
+  /* Selection Color */
+  ::selection {
+    @apply bg-cyber-primary-500/30 text-cyber-text-primary;
+  }
+}
+
+@layer components {
+  /* Button Variants */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-cyber-primary-500 to-cyber-primary-600 
+           hover:from-cyber-primary-600 hover:to-cyber-primary-700 
+           text-white rounded-lg font-medium transition-all duration-300 
+           shadow-lg shadow-cyber-primary-500/30 hover:shadow-cyber-primary-500/50
+           cursor-pointer flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-gradient-to-r from-cyber-secondary-500 to-cyber-secondary-600
+           hover:from-cyber-secondary-600 hover:to-cyber-secondary-700
+           text-white rounded-lg font-medium transition-all duration-300
+           shadow-lg shadow-cyber-secondary-500/30 hover:shadow-cyber-secondary-500/50
+           cursor-pointer flex items-center justify-center gap-2;
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 bg-gradient-to-r from-cyber-accent-500 to-cyber-accent-600
+           hover:from-cyber-accent-600 hover:to-cyber-accent-700
+           text-white rounded-lg font-medium transition-all duration-300
+           shadow-lg shadow-cyber-accent-500/30 hover:shadow-cyber-accent-500/50
+           cursor-pointer flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 bg-transparent border-2 border-cyber-primary-500 
+           text-cyber-primary-400 hover:bg-cyber-primary-500 hover:text-white
+           rounded-lg font-medium transition-all duration-300
+           cursor-pointer flex items-center justify-center gap-2;
+  }
+
+  /* Card Styles - Cyber Theme */
+  .card {
+    @apply bg-cyber-bg-secondary/50 backdrop-blur-sm border border-cyber-border-default 
+           rounded-xl p-6 transition-all duration-300 
+           hover:border-cyber-primary-500/50 hover:shadow-glow-primary;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2 hover:shadow-2xl;
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-cyber-primary-500/10 via-transparent to-cyber-secondary-500/10 
+           opacity-0 transition-opacity duration-300;
+  }
+
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 px-4;
+  }
+
+  .container-custom {
+    @apply max-w-6xl mx-auto;
+  }
+
+  /* Text Gradients */
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyber-primary-400 via-cyber-secondary-400 to-cyber-accent-400;
+  }
+
+  .text-gradient-primary {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyber-primary-400 to-cyber-primary-600;
+  }
+
+  .text-gradient-secondary {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyber-secondary-400 to-cyber-secondary-600;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border;
+  }
+
+  .badge-primary {
+    @apply bg-cyber-primary-500/10 text-cyber-primary-400 border-cyber-primary-500/30;
+  }
+
+  .badge-secondary {
+    @apply bg-cyber-secondary-500/10 text-cyber-secondary-400 border-cyber-secondary-500/30;
+  }
+
+  .badge-accent {
+    @apply bg-cyber-accent-500/10 text-cyber-accent-400 border-cyber-accent-500/30;
+  }
+
+  /* Focus Styles */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-cyber-primary-500 
+           focus:ring-offset-2 focus:ring-offset-cyber-bg-primary;
+  }
+
+  /* Input Styles - Cyber Theme */
+  input, textarea {
+    @apply bg-cyber-bg-secondary/50 backdrop-blur-sm border-cyber-border-default 
+           text-cyber-text-primary rounded-lg px-4 py-2
+           focus:border-cyber-primary-500 focus:ring-2 focus:ring-cyber-primary-500/30
+           transition-all duration-200;
+  }
+
+  input::placeholder, textarea::placeholder {
+    @apply text-cyber-text-tertiary;
+  }
+
+  /* Link Styles */
+  .link {
+    @apply text-cyber-primary-400 hover:text-cyber-primary-300 
+           transition-colors duration-200 underline-offset-4 hover:underline;
+  }
+
+  /* Divider */
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-cyber-border-default to-transparent;
+  }
+
+  /* Icon Container */
+  .icon-container {
+    @apply w-12 h-12 rounded-lg bg-gradient-to-br from-cyber-primary-500/20 to-cyber-secondary-500/20
+           flex items-center justify-center border border-cyber-primary-500/30
+           transition-all duration-300 hover:scale-110 hover:shadow-glow-primary;
+  }
+}
+
+@layer utilities {
+  /* Animation Utilities */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+  }
+
+  /* Text Balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Backdrop Blur */
+  .glass {
+    @apply bg-cyber-bg-secondary/30 backdrop-blur-md border border-cyber-border-default/50;
+  }
+
+  /* Gradient Border */
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg p-[1px] bg-gradient-to-r from-cyber-primary-500 via-cyber-secondary-500 to-cyber-accent-500;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* Cyber Grid Background Effect (Optional) */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Animated Background Gradient */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.bg-animated {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 10s ease infinite;
+}
